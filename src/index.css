@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: hsl(0 0% 100%);
+  --card-bg: #F9F9F9;
+  --fg: hsl(222.2 84% 4.9%);
+  --primary: hsl(222.2 47.4% 11.2%);
+  --primary-dark: hsl(222.2 47.4% 8.2%);
+  --primary-foreground: hsl(210 40% 98%);
+  --accent-light: hsl(210 40% 96.1%);
+  --accent-dark: hsl(217.2 32.6% 17.5%);
+  --neon-green: #00FFA3;
+  --electric-indigo: #6C5DD3;
+  --neon-pink: #FF006E;
+  --cyber-yellow: #FFBE0B;
+  --soft-black: #1C1C1E;
+  --white-smoke: #F9F9F9;
+  --glass-bg: rgba(255,255,255,0.06);
+  --glass-blur: 8px;
+  --border: hsl(214.3 31.8% 91.4%);
+  --input: hsl(214.3 31.8% 91.4%);
+  --ring: hsl(222.2 84% 4.9%);
+}
+
+[data-theme="dark"] {
+  --bg: hsl(222.2 84% 4.9%);
+  --card-bg: hsl(217.2 32.6% 9.5%);
+  --fg: hsl(210 40% 98%);
+  --primary: hsl(210 40% 98%);
+  --primary-dark: hsl(210 40% 95%);
+  --primary-foreground: hsl(222.2 84% 4.9%);
+  --accent: var(--accent-dark);
+  --sidebar-bg: #1C1C1E;
+  --glass-bg: rgba(28,28,30,0.06);
+  --border: hsl(217.2 32.6% 17.5%);
+  --input: hsl(217.2 32.6% 17.5%);
+  --ring: hsl(212.7 26.8% 83.9%);
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply rounded-2xl px-6 py-3 font-semibold text-white transition-all duration-300;
+    background: linear-gradient(90deg, var(--neon-green), var(--electric-indigo));
+    box-shadow: 0 6px 18px rgba(108, 93, 211, 0.12);
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 93, 211, 0.25);
+  }
+  
+  .btn-ghost {
+    @apply rounded-2xl px-6 py-3 font-semibold transition-all duration-300 border-2;
+    background: transparent;
+    border-color: var(--electric-indigo);
+    color: var(--electric-indigo);
+  }
+  
+  .btn-ghost:hover {
+    background: var(--electric-indigo);
+    color: white;
+    transform: translateY(-1px);
+  }
+  
+  .card-glass {
+    @apply rounded-3xl p-6 backdrop-blur-glass;
+    background: var(--glass-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+  }
+  
+  .text-gradient-neon {
+    background: linear-gradient(90deg, var(--neon-green), var(--electric-indigo), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .glow-neon {
+    box-shadow: 0 6px 24px rgba(0, 255, 163, 0.18);
+  }
+  
+  .glow-indigo {
+    box-shadow: 0 8px 28px rgba(108, 93, 211, 0.18);
+  }
+  
+  .input-glass {
+    @apply rounded-xl px-4 py-3 backdrop-blur-glass border transition-all duration-300;
+    background: var(--glass-bg);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--fg);
+  }
+  
+  .input-glass:focus {
+    outline: none;
+    border-color: var(--electric-indigo);
+    box-shadow: 0 0 0 3px rgba(108, 93, 211, 0.1);
+  }
+}
